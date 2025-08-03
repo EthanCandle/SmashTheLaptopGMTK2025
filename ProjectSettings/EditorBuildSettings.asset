@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Level1InFront.unity
+    guid: af9913974c171704386efae520b29070
+  - enabled: 1
+    path: Assets/Scenes/Level2LeftEar.unity
+    guid: ec1935f5e4632cb4fa712872c4005c68
+  - enabled: 1
+    path: Assets/Scenes/Level3SmallCrate.unity
+    guid: a8c399cb75496ca48b92f411c7ec76cc
+  - enabled: 1
+    path: Assets/Scenes/Level4 DoubleSmallCrateBounce.unity
+    guid: 3d4db903c0b158c4aa26b7d4ee663db5
+  - enabled: 1
+    path: Assets/Scenes/Level5 WideSmallCrat.unity
+    guid: bfb4b3e8b9b6326409e14187f45f1a0e
+  - enabled: 1
+    path: Assets/Scenes/Level6 BigCrate to BigCrate.unity
+    guid: 75089daf189320e4fb0923383bc1b51a
+  m_configObjects: {}
