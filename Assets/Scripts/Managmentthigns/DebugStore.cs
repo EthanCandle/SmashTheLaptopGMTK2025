@@ -59,10 +59,11 @@ public class DebugStore : MonoBehaviour
         FunctionIfNotInMainMenu();
         saveLocation = Application.dataPath + "/save.txt";
         shopItemLocation = Application.dataPath + "/shopItem.txt";
-        LoadCandyData();
+      //  LoadCandyData();
 
-        LoadButtonData();
-        TriggerAllItems();
+        //LoadButtonData();
+        //TriggerAllItems();
+        timerManager.ToggleLevelTimer(true);
         //DebugStats debugStats = new DebugStats { candyAmount = 0 };
 
         //string json = JsonUtility.ToJson(debugStats);
@@ -730,7 +731,7 @@ public class DebugStore : MonoBehaviour
     public void ToggleLevelTimer(bool state)
     {
       //  print("ToggleLevelTimer");
-        timerManager.ToggleLevelTimer(state);
+        timerManager.ToggleLevelTimer(true);
     }
 
     public void ToggleCurrentLevelTimer(bool state)

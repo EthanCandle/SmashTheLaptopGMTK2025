@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -19,6 +20,8 @@ public class Settings : MonoBehaviour
 
     public Button settingsDefaultButton;
     public GameManager gm;
+
+    public TextMeshProUGUI sensText;
     // Start is called before the first frame update
     void Start()
     {
@@ -77,6 +80,7 @@ public class Settings : MonoBehaviour
         // makes it  so the slier starts on the correct value when it is made
         print("Set slide on controller");
         controllerSensitivitySlider.value = audioManager.audioDataLocal.controllerSensitivity;
+        sensText.text = controllerSensitivitySlider.value.ToString();
     }
 
     public void ChangeVolumeSFX(Slider slider)

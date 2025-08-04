@@ -68,7 +68,25 @@ public class AudioManager : MonoBehaviour
         {
             // gm is now assigned and usable
         }
+
+        SetVolumeMusic(50);
+        SetVolumeMusic(50);
+        SetControllerSensitivity(5);
+        StartCoroutine(Delay());
     }
+
+    public IEnumerator Delay()
+    {
+        yield return null;
+        SetVolumeMusic(50);
+        SetVolumeMusic(50);
+        SetControllerSensitivity(5);
+        yield return null;
+        SetVolumeMusic(50);
+        SetVolumeMusic(50);
+        SetControllerSensitivity(5);
+    }
+
     public Sound FindSound(string name)
     {
         // goes through the sounds array
@@ -222,27 +240,27 @@ public class AudioManager : MonoBehaviour
 
     private void Update()
     {
-        if (shouldFadeOut)
-        {
-            songCurrentlyPlaying.volume -= fadeInOutSpeed * Time.unscaledDeltaTime;
-            if (songCurrentlyPlaying.volume <= 0)
-            {
-               // print("Fully faded");
-                shouldFadeOut = false;
-                songCurrentlyPlaying.Stop();
-            }
-        }
+        //if (shouldFadeOut)
+        //{
+        //    songCurrentlyPlaying.volume -= fadeInOutSpeed * Time.unscaledDeltaTime;
+        //    if (songCurrentlyPlaying.volume <= 0)
+        //    {
+        //       // print("Fully faded");
+        //        shouldFadeOut = false;
+        //        songCurrentlyPlaying.Stop();
+        //    }
+        //}
 
-        if (shouldFadeIn)
-        {
-            songCurrentlyPlaying.volume += fadeInOutSpeed / 5 * Time.unscaledDeltaTime;
-            if (songCurrentlyPlaying.volume >= songVolumeMax)
-            {
+        //if (shouldFadeIn)
+        //{
+        //    songCurrentlyPlaying.volume += fadeInOutSpeed / 5 * Time.unscaledDeltaTime;
+        //    if (songCurrentlyPlaying.volume >= songVolumeMax)
+        //    {
 
-                shouldFadeIn = false;
-                songCurrentlyPlaying.volume = songVolumeMax;
-            }
-        }
+        //        shouldFadeIn = false;
+        //        songCurrentlyPlaying.volume = songVolumeMax;
+        //    }
+        //}
 
     }
 
@@ -307,7 +325,7 @@ public class AudioManager : MonoBehaviour
 
     public void PlayLevelMusic()
     {
-        Sound sourceSound = gamePlayMusic[SceneManager.GetActiveScene().buildIndex];
+        Sound sourceSound = gamePlayMusic[SceneManager.GetActiveScene().buildIndex % 5];
 
         if (sourceSound == null)
         {
@@ -512,37 +530,47 @@ public class AudioManager : MonoBehaviour
 
     public void SaveData()
     {
-       // print(audioDataLocal.isMusicMuted);
         AudioSaveData audioSaveData;
 
         if (audioDataLocal == null)
         {
-            audioSaveData = new AudioSaveData { sfxVolume = 50, musicVolume = 50, isSFXMuted = false, isMusicMuted = false, controllerSensitivity = 5 };
+            audioSaveData = new AudioSaveData
+            {
+                sfxVolume = 50,
+                musicVolume = 50,
+                isSFXMuted = false,
+                isMusicMuted = false,
+                controllerSensitivity = 5
+            };
             print("saving data is null");
         }
         else
         {
-            audioSaveData = new AudioSaveData { sfxVolume = audioDataLocal.sfxVolume, musicVolume = audioDataLocal.musicVolume, isSFXMuted = audioDataLocal.isSFXMuted, isMusicMuted = audioDataLocal.isMusicMuted, controllerSensitivity = audioDataLocal.controllerSensitivity };
-
+            audioSaveData = new AudioSaveData
+            {
+                sfxVolume = audioDataLocal.sfxVolume,
+                musicVolume = audioDataLocal.musicVolume,
+                isSFXMuted = audioDataLocal.isSFXMuted,
+                isMusicMuted = audioDataLocal.isMusicMuted,
+                controllerSensitivity = audioDataLocal.controllerSensitivity
+            };
         }
-
-
 
         string json = JsonUtility.ToJson(audioSaveData);
 
-        File.WriteAllText(volumeData, json);
+        PlayerPrefs.SetString("AudioSettings", json);
+        PlayerPrefs.Save(); // Make sure to call this to persist the data
     }
 
     public void LoadData()
     {
-        if (!File.Exists(volumeData))
+        if (!PlayerPrefs.HasKey("AudioSettings"))
         {
             print("Save candyData didn't exist");
-            // if we don't have a save yet, make one
-            SaveData();
+            SaveData(); // Create default save if it doesn't exist
         }
-        string saveString = File.ReadAllText(volumeData);
 
+        string saveString = PlayerPrefs.GetString("AudioSettings");
         audioDataLocal = JsonUtility.FromJson<AudioSaveData>(saveString);
 
         SetVolumeData();

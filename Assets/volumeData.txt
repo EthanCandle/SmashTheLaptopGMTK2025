@@ -1,1 +1,1 @@
-{"sfxVolume":16,"musicVolume":0,"controllerSensitivity":7.525600910186768,"isSFXMuted":false,"isMusicMuted":true}
+{"sfxVolume":16,"musicVolume":0,"controllerSensitivity":2.6408653259277345,"isSFXMuted":false,"isMusicMuted":false}

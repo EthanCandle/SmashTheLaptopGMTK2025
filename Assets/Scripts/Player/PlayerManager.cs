@@ -21,6 +21,7 @@ public class PlayerManager : MonoBehaviour
     public float playerSprintSpeedBoost, playerWalkSpeedBoost;
 
     public int skinNumber = 0;
+
     public void Awake()
     {
         if (isInMainMenu)
@@ -33,6 +34,7 @@ public class PlayerManager : MonoBehaviour
 
     public void KillPlayer()
     {
+
         playerDeathScript.PlayerShouldDeath();
     }
 

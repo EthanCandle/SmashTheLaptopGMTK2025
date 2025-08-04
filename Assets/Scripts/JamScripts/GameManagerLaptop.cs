@@ -8,6 +8,7 @@ public class GameManagerLaptop : MonoBehaviour
     public float timeLeft, timeResetHolder;
     public PlayerManager playerManagerScript;
     public LaptopManager lapTopManagerScript;
+    public Sound soundOnDeath;
     // Start is called before the first frame update
     void Start()
     {
@@ -32,7 +33,8 @@ public class GameManagerLaptop : MonoBehaviour
 
         if(timeLeft <= 0)
         {
-            ResetTime(); // kill player and reset timer
+    FindObjectOfType<AudioManager>().PlaySoundInstantiate(soundOnDeath);
+    ResetTime(); // kill player and reset timer
 
         }
 

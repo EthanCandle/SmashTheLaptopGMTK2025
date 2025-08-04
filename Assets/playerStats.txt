@@ -1,13 +1,13 @@
 {
     "hasBeatenGame": false,
-    "isInMainRun": false,
+    "isInMainRun": true,
     "levelCurrentlyOnMainRun": 1,
     "amountPlayerJumps": 1,
     "amountPlayerDashes": 0,
-    "amountPlayerDies": 5,
+    "amountPlayerDies": 6,
     "amountPlayerCandy": 0,
     "fastestTimeToCompleteGame": 0.0,
-    "currentTimeToCompleteGame": 0.0,
+    "currentTimeToCompleteGame": 17.385730743408204,
     "fastestLevelTimes": [
         0.0,
         0.0,

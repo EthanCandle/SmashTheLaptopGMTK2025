@@ -6,14 +6,17 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Level0 MainMenu.unity
+    guid: 0495307ed5e57964ca824d94b0cba6d8
+  - enabled: 1
     path: Assets/Scenes/Level1InFront.unity
     guid: af9913974c171704386efae520b29070
   - enabled: 1
     path: Assets/Scenes/Level2LeftEar.unity
     guid: ec1935f5e4632cb4fa712872c4005c68
   - enabled: 1
-    path: Assets/Scenes/Level3SmallCrate.unity
-    guid: a8c399cb75496ca48b92f411c7ec76cc
+    path: Assets/Scenes/Level3 SmallCrateJumpo.unity
+    guid: cde5fae6f4713fa47bff1a83cdadb9e8
   - enabled: 1
     path: Assets/Scenes/Level4 DoubleSmallCrateBounce.unity
     guid: 3d4db903c0b158c4aa26b7d4ee663db5
@@ -23,4 +26,16 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level6 BigCrate to BigCrate.unity
     guid: 75089daf189320e4fb0923383bc1b51a
+  - enabled: 1
+    path: Assets/Scenes/Level7 BigCrates BouncePads.unity
+    guid: 8048229b109e73449bfb6c72b9034b2f
+  - enabled: 1
+    path: Assets/Scenes/Level8 MazeBig.unity
+    guid: a8c399cb75496ca48b92f411c7ec76cc
+  - enabled: 1
+    path: Assets/Scenes/Level9 LayerCake.unity
+    guid: a90630256dc1101408b658b7fc112f1d
+  - enabled: 1
+    path: Assets/Scenes/Level00 Ending.unity
+    guid: 1c9329d64483981419151b098d0fdec0
   m_configObjects: {}

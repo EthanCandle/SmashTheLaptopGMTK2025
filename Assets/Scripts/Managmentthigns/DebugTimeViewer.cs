@@ -34,6 +34,35 @@ public class DebugTimeViewer : MonoBehaviour
         Debug.Log("Scene loaded: " + scene.name);
         // Call your desired function here
         SetText();
+
+        int index = scene.buildIndex;
+        int sceneCount = SceneManager.sceneCountInBuildSettings;
+
+        if (index == 0)
+        {
+            Debug.Log("This is the first scene.");
+            PlayerDebugStatsTimer.Instance.isRunning = false;
+            Cursor.lockState = CursorLockMode.None;
+            // Do something specific for the first scene
+        }
+        else if (index == 0)
+        {
+            Debug.Log("This is the first scene.");
+            PlayerDebugStatsTimer.Instance.isRunning = true;
+            PlayerDebugStatsTimer.Instance.timeCurrent = 0;
+            // Do something specific for the first scene
+        }
+        else if (index == sceneCount - 1)
+        {
+            Debug.Log("This is the last scene.");
+            PlayerDebugStatsTimer.Instance.isRunning = false;
+            Cursor.lockState = CursorLockMode.None;
+            // Do something specific for the last scene
+        }
+        else
+        {
+            PlayerDebugStatsTimer.Instance.isRunning = true;
+        }
     }
     public void SetText()
     {
@@ -63,7 +92,7 @@ public class DebugTimeViewer : MonoBehaviour
 
     public void ToggleLevelTimer(bool state)
     {
-
+        print("Triggered");
         timeTimerText.gameObject.SetActive(state);
     }
 

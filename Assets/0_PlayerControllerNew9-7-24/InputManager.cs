@@ -79,7 +79,7 @@ then call the input in another script with _input.{veryTopVar} == true;
 	{
 		if (cursorInputForLook)
 		{
-            look = (value.Get<Vector2>() * sensitivity / 4);
+			look = (value.Get<Vector2>() * sensitivity / 4);
 		}
 	}
 

@@ -1,10 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class LaptopNoises : MonoBehaviour
 {
-    public Sound soundToMake; 
+    public Sound[] soundsToMake; 
     public AudioManager audioManager;
     public float spatialMin = 5, spatialMax = 200;
 
@@ -23,7 +24,7 @@ public class LaptopNoises : MonoBehaviour
 
     public void PlaySound()
     {
-        audioManager.PlaySoundInstantiateSpatial(soundToMake, gameObject, spatialMin, spatialMax);
+        audioManager.PlaySoundInstantiateSpatial(soundsToMake[(SceneManager.GetActiveScene().buildIndex) % soundsToMake.Length], gameObject, spatialMin, spatialMax);
     }
 
 }
